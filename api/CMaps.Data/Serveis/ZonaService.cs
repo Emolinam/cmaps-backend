@@ -1,7 +1,6 @@
 ﻿using CMaps.Data.Entitats;
 
-namespace CMaps.Data;
-
+namespace CMaps.Data.Serveis;
 public class ZonaService(CMapsContext ctx)
 {
     // Zones arrel, per al formulari d'alta de lloc.

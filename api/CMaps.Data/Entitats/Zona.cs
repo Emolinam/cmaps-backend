@@ -23,7 +23,7 @@ public class Zona
     [JsonIgnore]
     public virtual Zona ZonaPare { get; set; }
 
-    // Sense [JsonIgnore]
+    // Sense [JsonIgnore]: en serialitzar, el lazy loading carrega l'arbre sencer
     public virtual List<Zona> Subzones { get; set; } = new();
 
     // Zona -> LlocPublic: 1-N per INFERÈNCIA (la FK és LlocPublic.ZonaId)
