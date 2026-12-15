@@ -1,11 +1,68 @@
-@CMaps.Api_HostAddress = http://localhost:5116
+@api = http://localhost:5080/api
 
-GET {{CMaps.Api_HostAddress}}/openapi/v1.json
-Accept: application/json
+### Funcionalitats (objecte fix, tot a false)
+GET {{api}}/funcionalitats
 
-###
+### Llistat paginat de llocs
+GET {{api}}/llocs
 
-GET {{CMaps.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Filtres, cerca i paginació
+GET {{api}}/llocs?cerca=parc&pagina=1&mida=5
 
-###
+### Detall d'un lloc (200)
+GET {{api}}/llocs/2
+
+### Detall d'un lloc que no existeix (404)
+GET {{api}}/llocs/999
+
+### Zones arrel amb les subzones
+GET {{api}}/zones
+
+### Ressenyes d'un lloc, ordenades per millors
+GET {{api}}/llocs/2/ressenyes?ordre=millors&pagina=1&mida=10
+
+### Ressenyes d'un lloc que no existeix (404)
+GET {{api}}/llocs/999/ressenyes
+
+### Usuaris (sense email)
+GET {{api}}/usuaris
+
+### ============ POST de ressenyes ============
+
+### Ressenya correcta (201). Si la repeteixes dona 409: reinicia l'API amb la BD esborrada
+POST {{api}}/llocs/1/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 2
+
+{ "neteja": 4, "olor": 3, "privacitat": 5, "comentari": "Net i ben cuidat" }
+
+### 400: criteri 7 (el rebutja la validació del DTO)
+POST {{api}}/llocs/4/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 3
+
+{ "neteja": 7, "olor": 3, "privacitat": 3 }
+
+### 401: sense capçalera X-Usuari-Id
+POST {{api}}/llocs/4/ressenyes
+Content-Type: application/json
+
+{ "neteja": 4, "olor": 4, "privacitat": 4 }
+
+### 403: el creador ressenya el seu lloc (el lloc 1 el va crear l'usuari 1)
+POST {{api}}/llocs/1/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 1
+
+{ "neteja": 4, "olor": 4, "privacitat": 4 }
+
+### 404: lloc inexistent
+POST {{api}}/llocs/999/ressenyes
+Content-Type: application/json
+X-Usuari-Id: 2
+
+{ "neteja": 4, "olor": 4, "privacitat": 4 }
+
+### 409: segona ressenya del mateix usuari (l'usuari 3 ja va ressenyar el lloc 10 al seed)
+POST {{api}}/llocs/10/ressenyes
+Content-Type: application/json
