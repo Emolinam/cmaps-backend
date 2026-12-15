@@ -66,3 +66,6 @@ X-Usuari-Id: 2
 ### 409: segona ressenya del mateix usuari (l'usuari 3 ja va ressenyar el lloc 10 al seed)
 POST {{api}}/llocs/10/ressenyes
 Content-Type: application/json
+X-Usuari-Id: 3
+
+{ "neteja": 4, "olor": 4, "privacitat": 4 }
