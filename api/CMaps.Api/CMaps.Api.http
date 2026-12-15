@@ -1,0 +1,11 @@
+@CMaps.Api_HostAddress = http://localhost:5116
+
+GET {{CMaps.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{CMaps.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
